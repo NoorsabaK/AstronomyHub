@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Comets – Wanderers of the Cosmos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+<link rel="apple-touch-icon" sizes="180x180" href="Assets/Favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="Assets/Favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="Assets/Favicon/favicon-16x16.png">
+<link rel="manifest" href="Assets/Favicon/site.webmanifest">
+
+    <link rel="stylesheet" href="Assets/project.css">
+  <style>
+    .hero{
+       background: url('assets/main/comets\ hero.jpg') no-repeat center/cover;}
+
+    .section-title {
+      color: #45a29e;
+      border-left: 4px solid #45a29e;
+      padding-left: 12px;
+    }
+    .card-custom {
+      background: #1c1f25;
+      border: none;
+    }
+    .card-custom .accordion-button {
+      background: #16202c;
+      color: #d3d3d3;
+    }
+    .card-custom .accordion-button:hover {
+      background: #203040;
+    }
+    .card-custom .accordion-body {
+      border-top: 1px solid #203040;
+      color: #d3d3d3;
+    }
+
+    /* ===== MEDIA QUERIES ===== */
+
+/* Extra small devices (phones, <576px) */
+@media (max-width: 575.98px) {
+  .hero {
+    text-align: center;
+    padding: 80px 20px;
+    background-size: cover;
+  }
+
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero p {
+    font-size: 0.95rem;
+  }
+
+  .hero .btn {
+    font-size: 0.9rem;
+    padding: 8px 16px;
+  }
+
+  .navbar-nav {
+    text-align: center;
+  }
+
+  .navbar-nav .nav-item {
+    margin-bottom: 8px;
+  }
+
+  footer .row {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  footer .col-sm-4 {
+    margin-bottom: 20px;
+  }
+}
+
+/* Small devices (sm: 576px – 767px) */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .hero {
+    padding: 100px 30px;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+}
+
+/* Medium devices (md: 768px – 991px) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+  }
+
+  .accordion-body {
+    font-size: 0.95rem;
+  }
+
+  footer .col-sm-4 {
+    text-align: left;
+  }
+}
+
+/* Large devices (lg: 992px – 1199px) */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero p {
+    font-size: 1.2rem;
+  }
+}
+
+/* Extra large devices (xl: ≥1200px) */
+@media (min-width: 1200px) {
+  .hero h1 {
+    font-size: 2.8rem;
+  }
+
+  .hero p {
+    font-size: 1.3rem;
+  }
+}
+
+  </style>
+</head>
+<body>
+<!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+    <div class="container-fluid">
+      <!--left logo-->
+            <a class="navbar-brand fw-bold" href="index.html"><img src="Assets/Favicon/apple-touch-icon.png" class="logo-main img-fluid"></a>
+      <!--toggle btn-->
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+  <span class="navbar-toggler-icon"></span>
+</button>
+
+
+<!--center +right links-->
+  <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a  href="index.html" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="planets.html" class="nav-link ">Planets</a></li>
+        <li class="nav-item"><a href="bigban.html" class="nav-link">Evolution-BigBang </a></li>
+        <li class="nav-item"><a href="constellation.html" class="nav-link">Constellations</a></li>
+        <li class="nav-item"><a href="#hero" class="nav-link active">Comets</a></li>
+        <li class="nav-item"><a href="devlopments.html" class="nav-link">Developments</a></li>
+        <li class="nav-item"><a href="#observatories" class="nav-link">Observatories</a></li>
+        <li class="nav-item"><a href="#feedback" class="nav-link">Feedback</a></li>
+
+ <!-- Login & Signup Buttons --> 
+<li class="nav-item ms-lg-3">
+ <a href="login.html" class="btn btn-outline-dark btn-secondary btn-lg"><i class="bi bi-person-circle"></i></a>
+</li>
+</ul>
+  </div></div></nav>
+
+
+
+
+  <!-- Hero Section -->
+  <section class="hero mb-3 padding-bottom:50px" id="hero">
+    <h1>Wanderers of the Cosmos</h1>
+    <p class="mt-3 fs-5">Explore the fascinating icy travelers.</p>
+  <a href="#com" class="btn btn-outline-dark btn-primary btn-lg">let's trail the tails</a>
+  </section>
+
+  <section class="container my-5 mt-5" id="com">
+    
+    <!-- What Are Comets -->
+    <section class="mb-5">
+      <h2 class="section-title mt-5 mb-3">What Are Comets?</h2>
+      <p>Comets are icy small Solar System bodies composed mainly of frozen gases, rock, and dust. When they come close to the Sun, their ices vaporize and release gas and dust, forming a glowing coma and a spectacular tail that points away from the Sun due to solar wind.</p>
+
+      <div class="accordion" id="accordionComets">
+        <div class="accordion-item card-custom">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOrigin">
+              Origin of Comets
+            </button>
+          </h2>
+          <div id="collapseOrigin" class="accordion-collapse collapse" data-bs-parent="#accordionComets">
+            <div class="accordion-body">
+              Most comets originate in the <strong>Kuiper Belt</strong> and <strong>Oort Cloud</strong>, two distant icy regions beyond Neptune.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item card-custom mt-2">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTails">
+              Why Do Comets Have Tails?
+            </button>
+          </h2>
+          <div id="collapseTails" class="accordion-collapse collapse" data-bs-parent="#accordionComets">
+            <div class="accordion-body">
+              As comets approach the Sun, ices sublimate (turn from solid to gas) releasing dust and gas. Solar wind and radiation pressure then push this material away, forming tails — always directed away from the Sun.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Structure -->
+    <section class="mb-5">
+      <h2 class="section-title mt-5 mb-3">Structure of a Comet</h2>
+      <p>Comets consist of several parts:</p>
+      <ul>
+        <li><strong>Nucleus:</strong> The core made of rock, dust, and frozen gases.</li>
+        <li><strong>Coma:</strong> The fuzzy envelope around the nucleus formed by outgassing material.</li>
+        <li><strong>Ion Tail:</strong> Ionized gas pushed by solar wind.</li>
+        <li><strong>Dust Tail:</strong> Small solid particles pushed by sunlight, often curved.</li>
+      </ul>
+
+      <div class="accordion mt-3" id="accordionStructure">
+        <div class="accordion-item card-custom">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseStructure">
+              More on Structure
+            </button>
+          </h2>
+          <div id="collapseStructure" class="accordion-collapse collapse" data-bs-parent="#accordionStructure">
+            <div class="accordion-body">
+              The nucleus is typically a few kilometers across. The coma can extend hundreds of thousands of kilometers. Ion and dust tails might stretch millions of kilometers depending on solar activity.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Famous Comets -->
+    <section class="mb-5">
+      <h2 class="section-title mt-5 mb-3">Famous Comets</h2>
+      <ul>
+        <li><strong>Halley’s Comet</strong> — visible every ~76 years.</li>
+        <li><strong>Comet Hale-Bopp</strong> — famously bright in 1997.</li>
+        <li><strong>Comet NEOWISE</strong> — bright and visible in 2020.</li>
+      </ul>
+
+      <div class="accordion mt-3" id="accordionFamous">
+        <div class="accordion-item card-custom">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHalley">
+              About Halley’s Comet
+            </button>
+          </h2>
+          <div id="collapseHalley" class="accordion-collapse collapse" data-bs-parent="#accordionFamous">
+            <div class="accordion-body">
+              Halley’s Comet is the only short-period comet regularly visible to the naked eye from Earth. It’s been observed for millennia.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Study Comets -->
+    <section>
+      <h2 class="section-title mt-5 mb-3">Why Study Comets?</h2>
+      <p>Studying comets helps scientists unlock secrets of the early Solar System, the origin of water, and organic molecules that may have contributed to life.</p>
+
+      <div class="accordion mt-3" id="accordionStudy">
+        <div class="accordion-item card-custom">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseStudy">
+              Did Comets Help Start Life?
+            </button>
+          </h2>
+          <div id="collapseStudy" class="accordion-collapse collapse" data-bs-parent="#accordionStudy">
+            <div class="accordion-body">
+              Some theories suggest comets delivered water and organic molecules to early Earth, possibly triggering life’s beginnings.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <blockquote class="blockquote text-secondary px-3">
+          “Comets are often described as dirty snowballs, but they are more like cosmic time capsules.”
+        </blockquote>
+        <blockquote class="blockquote text-secondary px-3">
+          “The study of cometary impacts has helped explain how Earth may have received much of its water.”
+        </blockquote>
+      </div>
+    </section>
+
+  </section>
+
+   <!-- Footer -->
+  <footer class="site-footer mt-auto">
+    <div class="container-fluid py-5">
+    <div class="row">
+      
+      <div class="col-sm-4">
+        <h5>Explore..</h5>
+        <ul class="underline list-unstyled">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="bigban.html">Bigbang</a></li>
+          <li><a href="planets.html">Planets</a></li>
+          <li><a href="constellation.html">Constellations</a></li>
+          <li><a href="#hero">Comets</a></li>
+          <li><a href="devlopments.html">Developments</a></li>
+          <li><a href="index.html">For Observatories, and Feedback form Visit Home page-</a></li>
+        </ul>
+      </div>
+
+      <!-- About Us -->
+      <div class="col-sm-4">
+        <h5>About Us</h5>
+        <p>We are a team of passionate students who developed this <strong>Astronomy Hub</strong> website as part of our semester project, exploring the wonders of space through technology and design.</p>
+      </div>
+
+      <!-- Team -->
+      <div class="col-sm-4">
+        <h5>Our Team</h5>
+        <p><strong>Noor-us-Saba:</strong> Lead Developer & Project Integrator & Observatories(map API) & Form & Developments & UI Support<br>
+           <strong>Inaya Khurram:</strong> Planets & Constellations<br>
+           <strong>Rija Khurram:</strong> Big Bang/Evolution & Comets<br>
+           <strong>Zarisha Asghar:</strong> Login Page </p>
+      </div>
+
+      <!-- E-Project -->
+      <div class="col-sm-4">
+        <h5>e-Project</h5>
+        <p>This website was created as part of our 1st semester final project to showcase interactive astronomy concepts through web development skills.</p>
+      </div>
+
+      <!-- Experience -->
+      <div class="col-sm-4">
+        <h5>Experience</h5>
+        <p>Building this project was both exciting and challenging. It helped us understand functional web design and teamwork. Special thanks to <strong>Miss Esha</strong> for her support and guidance.</p>
+      </div>
+    </div>
+    </div>
+    <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between">
+        
+      <div class="footer-text mb-2 mb-md-0">© 2025 Astronomy | All Rights ReservedHub<span id="year"></span></div>
+
+      <div>
+        <a id="github-link" class="github-icon" href="https://github.com/NoorsabaK/Astronomy-hub.git" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profile" data-bs-toggle="tooltip" data-bs-placement="top" title="View on GitHub">
+          <!-- GitHub mark (SVG) -->
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.57 7.57 0 0 1 2.01-.27c.68 0 1.36.09 2.01.27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path>
+          </svg>
+        </a>        </a>
+                <a id="github-link" class="github-icon" href="https://www.instagram.com/accounts/login/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profile" data-bs-toggle="tooltip" data-bs-placement="top" title="View on Instagram">
+          <!-- GitHub mark (SVG) -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12.001 9C10.3436 9 9.00098 10.3431 9.00098 12C9.00098 13.6573 10.3441 15 12.001 15C13.6583 15 15.001 13.6569 15.001 12C15.001 10.3427 13.6579 9 12.001 9ZM12.001 7C14.7614 7 17.001 9.2371 17.001 12C17.001 14.7605 14.7639 17 12.001 17C9.24051 17 7.00098 14.7629 7.00098 12C7.00098 9.23953 9.23808 7 12.001 7ZM18.501 6.74915C18.501 7.43926 17.9402 7.99917 17.251 7.99917C16.5609 7.99917 16.001 7.4384 16.001 6.74915C16.001 6.0599 16.5617 5.5 17.251 5.5C17.9393 5.49913 18.501 6.0599 18.501 6.74915ZM12.001 4C9.5265 4 9.12318 4.00655 7.97227 4.0578C7.18815 4.09461 6.66253 4.20007 6.17416 4.38967C5.74016 4.55799 5.42709 4.75898 5.09352 5.09255C4.75867 5.4274 4.55804 5.73963 4.3904 6.17383C4.20036 6.66332 4.09493 7.18811 4.05878 7.97115C4.00703 9.0752 4.00098 9.46105 4.00098 12C4.00098 14.4745 4.00753 14.8778 4.05877 16.0286C4.0956 16.8124 4.2012 17.3388 4.39034 17.826C4.5591 18.2606 4.7605 18.5744 5.09246 18.9064C5.42863 19.2421 5.74179 19.4434 6.17187 19.6094C6.66619 19.8005 7.19148 19.9061 7.97212 19.9422C9.07618 19.9939 9.46203 20 12.001 20C14.4755 20 14.8788 19.9934 16.0296 19.9422C16.8117 19.9055 17.3385 19.7996 17.827 19.6106C18.2604 19.4423 18.5752 19.2402 18.9074 18.9085C19.2436 18.5718 19.4445 18.2594 19.6107 17.8283C19.8013 17.3358 19.9071 16.8098 19.9432 16.0289C19.9949 14.9248 20.001 14.5389 20.001 12C20.001 9.52552 19.9944 9.12221 19.9432 7.97137C19.9064 7.18906 19.8005 6.66149 19.6113 6.17318C19.4434 5.74038 19.2417 5.42635 18.9084 5.09255C18.573 4.75715 18.2616 4.55693 17.8271 4.38942C17.338 4.19954 16.8124 4.09396 16.0298 4.05781C14.9258 4.00605 14.5399 4 12.001 4ZM12.001 2C14.7176 2 15.0568 2.01 16.1235 2.06C17.1876 2.10917 17.9135 2.2775 18.551 2.525C19.2101 2.77917 19.7668 3.1225 20.3226 3.67833C20.8776 4.23417 21.221 4.7925 21.476 5.45C21.7226 6.08667 21.891 6.81333 21.941 7.8775C21.9885 8.94417 22.001 9.28333 22.001 12C22.001 14.7167 21.991 15.0558 21.941 16.1225C21.8918 17.1867 21.7226 17.9125 21.476 18.55C21.2218 19.2092 20.8776 19.7658 20.3226 20.3217C19.7668 20.8767 19.2076 21.22 18.551 21.475C17.9135 21.7217 17.1876 21.89 16.1235 21.94C15.0568 21.9875 14.7176 22 12.001 22C9.28431 22 8.94514 21.99 7.87848 21.94C6.81431 21.8908 6.08931 21.7217 5.45098 21.475C4.79264 21.2208 4.23514 20.8767 3.67931 20.3217C3.12348 19.7658 2.78098 19.2067 2.52598 18.55C2.27848 17.9125 2.11098 17.1867 2.06098 16.1225C2.01348 15.0558 2.00098 14.7167 2.00098 12C2.00098 9.28333 2.01098 8.94417 2.06098 7.8775C2.11014 6.8125 2.27848 6.0875 2.52598 5.45C2.78014 4.79167 3.12348 4.23417 3.67931 3.67833C4.23514 3.1225 4.79348 2.78 5.45098 2.525C6.08848 2.2775 6.81348 2.11 7.87848 2.06C8.94514 2.0125 9.28431 2 12.001 2Z"></path></svg>
+        </a>
+        <a id="github-link" class="github-icon" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profile" data-bs-toggle="tooltip" data-bs-placement="top" title="View on facebook">
+          <!-- GitHub mark (SVG) -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47062 14 5.5 16 5.5H17.5V2.1401C17.1743 2.09685 15.943 2 14.6429 2C11.9284 2 10 3.65686 10 6.69971V9.5H7V13.5H10V22H14V13.5Z"></path></svg>
+        </a>
+        <a id="github-link" class="github-icon" href="https://pk.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profile" data-bs-toggle="tooltip" data-bs-placement="top" title="View on linkedin">
+          <!-- GitHub mark (SVG) -->
+         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18.3362 18.339H15.6707V14.1622C15.6707 13.1662 15.6505 11.8845 14.2817 11.8845C12.892 11.8845 12.6797 12.9683 12.6797 14.0887V18.339H10.0142V9.75H12.5747V10.9207H12.6092C12.967 10.2457 13.837 9.53325 15.1367 9.53325C17.8375 9.53325 18.337 11.3108 18.337 13.6245V18.339H18.3362ZM7.00373 8.57475C6.14573 8.57475 5.45648 7.88025 5.45648 7.026C5.45648 6.1725 6.14648 5.47875 7.00373 5.47875C7.85873 5.47875 8.55173 6.1725 8.55173 7.026C8.55173 7.88025 7.85798 8.57475 7.00373 8.57475ZM8.34023 18.339H5.66723V9.75H8.34023V18.339ZM19.6697 3H4.32923C3.59498 3 3.00098 3.5805 3.00098 4.29675V19.7033C3.00098 20.4202 3.59498 21 4.32923 21H19.6675C20.401 21 21.001 20.4202 21.001 19.7033V4.29675C21.001 3.5805 20.401 3 19.6675 3H19.6697Z"></path></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+<!-- Bootstrap Bundle JS (includes Popper) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Your JS file (last, optional) -->
+<script src="project.js"></script>
+</body>
+</html>

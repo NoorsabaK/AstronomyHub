@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planets of Our Solar System</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link rel="apple-touch-icon" sizes="180x180" href="Assets/Favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="Assets/Favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="Assets/Favicon/favicon-16x16.png">
+<link rel="manifest" href="Assets/Favicon/site.webmanifest">
+<link rel="stylesheet" href="Assets/project.css">
+  <style>
+      .hero {
+      background: url('assets/main/planets.jpg') no-repeat center/cover;
+    }
+    .card {
+      background: linear-gradient(145deg, rgba(0,0,0,0.85), rgba(25,0,45,0.75));
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      box-shadow: 0 0 15px rgba(255,255,255,0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(255, 255, 255, 0.4);
+    }
+    .card h5 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.6rem;
+      color: #fff; /* white titles */
+      text-shadow: 0 0 10px rgba(255,255,255,0.6);
+    }
+    .carousel-item {
+      padding: 30px 15%;
+    }
+    .planet-section {
+      padding: 60px 10%;
+    }
+/* Small devices (phones, less than 576px) */
+@media (max-width: 575.98px) {
+  .hero h1 {
+    font-size: 1.5rem;
+    text-align: center;
+  }
+  .hero p {
+    font-size: 0.9rem;
+    text-align: center;
+  }
+  .hero .btn {
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+  }
+  .planet-section {
+    padding: 30px 10px;
+  }
+  .card h5 {
+    font-size: 1.2rem;
+  }
+  .card p {
+    font-size: 0.85rem;
+  }
+  .carousel-item {
+    padding: 15px 5%;
+  }
+  footer .col-sm-4 {
+    margin-bottom: 1.5rem;
+  }
+}
+
+/* Medium devices (tablets, 576px and up) */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+  .hero p {
+    font-size: 1rem;
+  }
+  .hero .btn {
+    font-size: 1rem;
+    padding: 0.6rem 1.2rem;
+  }
+  .planet-section {
+    padding: 40px 5%;
+  }
+  .card h5 {
+    font-size: 1.4rem;
+  }
+  .card p {
+    font-size: 0.9rem;
+  }
+  .carousel-item {
+    padding: 20px 7%;
+  }
+}
+
+/* Large devices (desktops, 768px and up) */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .hero h1 {
+    font-size: 2rem;
+  }
+  .hero p {
+    font-size: 1.1rem;
+  }
+  .hero .btn {
+    font-size: 1.05rem;
+    padding: 0.7rem 1.4rem;
+  }
+  .planet-section {
+    padding: 50px 8%;
+  }
+  .card h5 {
+    font-size: 1.5rem;
+  }
+  .card p {
+    font-size: 0.95rem;
+  }
+  .carousel-item {
+    padding: 25px 10%;
+  }
+}
+
+/* Extra large devices (1200px and up) */
+@media (min-width: 1200px) {
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+  .hero p {
+    font-size: 1.2rem;
+  }
+  .hero .btn {
+    font-size: 1.1rem;
+    padding: 0.8rem 1.5rem;
+  }
+  .planet-section {
+    padding: 60px 10%;
+  }
+  .card h5 {
+    font-size: 1.6rem;
+  }
+  .card p {
+    font-size: 1rem;
+  }
+  .carousel-item {
+    padding: 30px 15%;
+  }
+}
+ </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+   <nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+    <div class="container-fluid">
+      <!--left logo-->
+            <a class="navbar-brand fw-bold" href="index.html"><img src="Assets/Favicon/apple-touch-icon.png" class="logo-main img-fluid"></a>
+      <!--toggle btn-->
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+  <span class="navbar-toggler-icon"></span>
+</button>
+
+
+<!--center +right links-->
+  <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a  href="index.html" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="#hero" class="nav-link active">Planets</a></li>
+        <li class="nav-item"> <a href="bigban.html" class="nav-link">Evolution/BigBang </a></li>
+        <li class="nav-item">  <a href="constellation.html" class="nav-link">Constellations</a></li>
+        <li class="nav-item">  <a href="comets.html" class="nav-link">Comets</a></li>
+        <li class="nav-item">  <a href="devlopments.html" class="nav-link">Developments</a></li>
+        <li class="nav-item">  <a href="index.html" class="nav-link">Observatories</a></li>
+        <li class="nav-item">  <a href="index.html" class="nav-link">Feedback</a></li>
+
+ <!-- Login & Signup Buttons --> 
+<li class="nav-item ms-lg-3">
+ <a href="login.html" class="btn btn-outline-dark login-btn btn-outline-light btn-light"><i class="bi bi-person-circle"></i></a>
+</li>
+      </ul>
+  </div></div></nav>
+ 
+
+
+
+    <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <h1>Planets of Our Solar System</h1>
+    <p class="mt-3 fs-5">Explore the wonders of our cosmic neighborhood</p>
+    <a href="#plan" class="btn btn-outline-dark btn-primary btn-lg">let's dive into solarplanets</a>
+  </section>
+
+  <!-- Planet Information Section -->
+  <section class="planet-section" id="plan">
+    <h2 class="text-center mb-5">Planet Information</h2>
+    <div class="row g-4">
+
+      <!-- Mercury -->
+      <div class="col-12 col-md-6">
+        <div class="card p-4 h-100">
+          <h5 class="card-title">Mercury</h5>
+          <p class="card-text">Mercury is the smallest planet and closest to the Sun. With no atmosphere to trap heat, its surface temperatures swing drastically between scorching days and freezing nights.</p>
+        </div>
+      </div>
+
+      <!-- Venus -->
+      <div class="col-12 col-md-6">
+        <div class="card p-4 h-100">
+          <h5 class="card-title">Venus</h5>
+          <p class="card-text">Venus is Earth’s twin in size but a hostile world. Its thick, toxic atmosphere traps heat in a runaway greenhouse effect, making it the hottest planet in the solar system.</p>
+        </div>
+      </div>
+
+      <!-- Earth -->
+      <div class="col-12 col-md-6">
+        <div class="card p-4 h-100">
+          <h5 class="card-title">Earth</h5>
+          <p class="card-text">Earth is the only known planet to support life. With vast oceans, diverse climates, and a protective atmosphere, it is a thriving home for millions of species.</p>
+        </div>
+      </div>
+
+      <!-- Mars -->
+      <div class="col-12 col-md-6">
+        <div class="card p-4 h-100">
+          <h5 class="card-title">Mars</h5>
+          <p class="card-text">Mars, the “Red Planet,” is home to the largest volcano and canyon in the solar system. It has fascinated scientists as a potential location for future human colonies.</p>
+        </div>
+      </div>
+
+      <!-- Jupiter -->
+      <div class="col-12 col-md-6">
+        <div class="card p-4 h-100">
+          <h5 class="card-title">Jupiter</h5>
+          <p class="card-text">Jupiter is the gas giant of our solar system and the largest planet. Known for its iconic Great Red Spot, it is a world of storms larger than Earth itself.</p>
+        </div>
+      </div>
+
+      <!-- Saturn -->
+      <div class="col-12 col-md-6">
+        <div class="card p-4 h-100">
+          <h5 class="card-title">Saturn</h5>
+          <p class="card-text">Saturn is famous for its breathtaking rings, composed of ice and rock. It is the second-largest planet and a giant of beauty in the night sky.</p>
+        </div>
+      </div>
+
+      <!-- Uranus -->
+      <div class="col-12 col-md-6">
+        <div class="card p-4 h-100">
+          <h5 class="card-title">Uranus</h5>
+          <p class="card-text">Uranus is tilted on its side, rolling around the Sun. Its bluish-green hue comes from methane in its atmosphere, and its seasons last over 20 years each.</p>
+        </div>
+      </div>
+
+      <!-- Neptune -->
+      <div class="col-12 col-md-6">
+        <div class="card p-4 h-100">
+          <h5 class="card-title">Neptune</h5>
+          <p class="card-text">Neptune is a stormy ice giant and the farthest planet from the Sun. Its deep blue color is enhanced by methane, and it has the fastest winds in the solar system.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Bootstrap Carousel -->
+  <div id="planetCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+     <!-- Bootstrap Carousel --> <div id="planetCarousel" class="carousel slide" data-bs-ride="carousel"> 
+        <div class="carousel-inner">
+       <!-- Planets Carousel -->
+<div id="planetsCarousel" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+
+    <!-- Mercury -->
+    <div class="carousel-item active">
+      <div class="card text-center">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Mercury_in_true_color.jpg" 
+             class="card-img-top mx-auto d-block" alt="Mercury" style="max-width:250px;">
+        <div class="card-body">
+          <h5 class="card-title">Mercury</h5>
+          <p><strong>Discovery:</strong> Ancient civilizations</p>
+          <p><strong>Size:</strong> Diameter ~4,879 km</p>
+          <p><strong>Atmosphere:</strong> Thin exosphere (oxygen, sodium, hydrogen)</p>
+          <p><strong>Distance:</strong> ~58M km from Sun</p>
+          <p><strong>Other:</strong> Fastest orbit (88 days), extreme temps</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Venus -->
+    <div class="carousel-item">
+      <div class="card text-center">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/Venus-real_color.jpg" 
+             class="card-img-top mx-auto d-block" alt="Venus" style="max-width:250px;">
+        <div class="card-body">
+          <h5 class="card-title">Venus</h5>
+          <p><strong>Discovery:</strong> Ancient civilizations</p>
+          <p><strong>Size:</strong> Diameter ~12,104 km</p>
+          <p><strong>Atmosphere:</strong> Dense CO₂ with sulfuric acid clouds</p>
+          <p><strong>Distance:</strong> ~108M km from Sun</p>
+          <p><strong>Other:</strong> Hottest planet, retrograde rotation</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Earth -->
+    <div class="carousel-item">
+      <div class="card text-center">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg" 
+             class="card-img-top mx-auto d-block" alt="Earth" style="max-width:250px;">
+        <div class="card-body">
+          <h5 class="card-title">Earth</h5>
+          <p><strong>Discovery:</strong> Our home planet</p>
+          <p><strong>Size:</strong> Diameter ~12,756 km</p>
+          <p><strong>Atmosphere:</strong> Nitrogen (78%), Oxygen (21%)</p>
+          <p><strong>Distance:</strong> ~150M km from Sun</p>
+          <p><strong>Other:</strong> Only known life-supporting planet</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mars -->
+    <div class="carousel-item">
+      <div class="card text-center">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/02/OSIRIS_Mars_true_color.jpg" 
+             class="card-img-top mx-auto d-block" alt="Mars" style="max-width:250px;">
+        <div class="card-body">
+          <h5 class="card-title">Mars</h5>
+          <p><strong>Discovery:</strong> Ancient civilizations</p>
+          <p><strong>Size:</strong> Diameter ~6,779 km</p>
+          <p><strong>Atmosphere:</strong> Thin CO₂, nitrogen, argon</p>
+          <p><strong>Distance:</strong> ~228M km from Sun</p>
+          <p><strong>Other:</strong> Red surface, possible past life</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Jupiter -->
+    <div class="carousel-item">
+      <div class="card text-center">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e2/Jupiter.jpg" 
+             class="card-img-top mx-auto d-block" alt="Jupiter" style="max-width:250px;">
+        <div class="card-body">
+          <h5 class="card-title">Jupiter</h5>
+          <p><strong>Discovery:</strong> Ancient civilizations</p>
+          <p><strong>Size:</strong> Diameter ~142,984 km</p>
+          <p><strong>Atmosphere:</strong> Hydrogen, helium</p>
+          <p><strong>Distance:</strong> ~778M km from Sun</p>
+          <p><strong>Other:</strong> Largest planet, Great Red Spot</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Saturn -->
+    <div class="carousel-item">
+      <div class="card text-center">
+        <img src="Assets/main/planet-7531951_1280.jpg" 
+             class="card-img-top mx-auto d-block" alt="Saturn" style="max-width:260px; height: 250px;">
+        <div class="card-body">
+          <h5 class="card-title">Saturn</h5>
+          <p><strong>Discovery:</strong> Ancient civilizations</p>
+          <p><strong>Size:</strong> Diameter ~120,536 km</p>
+          <p><strong>Atmosphere:</strong> Hydrogen, helium</p>
+          <p><strong>Distance:</strong> ~1.4B km from Sun</p>
+          <p><strong>Other:</strong> Famous ring system</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Uranus -->
+    <div class="carousel-item">
+      <div class="card text-center">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/3d/Uranus2.jpg" 
+             class="card-img-top mx-auto d-block" alt="Uranus" style="max-width:250px;">
+        <div class="card-body">
+          <h5 class="card-title">Uranus</h5>
+          <p><strong>Discovery:</strong> 1781 by William Herschel</p>
+          <p><strong>Size:</strong> Diameter ~51,118 km</p>
+          <p><strong>Atmosphere:</strong> Hydrogen, helium, methane</p>
+          <p><strong>Distance:</strong> ~2.9B km from Sun</p>
+          <p><strong>Other:</strong> Rotates on its side</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Neptune -->
+    <div class="carousel-item">
+      <div class="card text-center">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/56/Neptune_Full.jpg" 
+             class="card-img-top mx-auto d-block" alt="Neptune" style="max-width:250px;">
+        <div class="card-body">
+          <h5 class="card-title">Neptune</h5>
+          <p><strong>Discovery:</strong> 1846 by Johann Galle</p>
+          <p><strong>Size:</strong> Diameter ~49,528 km</p>
+          <p><strong>Atmosphere:</strong> Hydrogen, helium, methane</p>
+          <p><strong>Distance:</strong> ~4.5B km from Sun</p>
+          <p><strong>Other:</strong> Strongest winds, deep blue hue</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+ </div>
+<!-- Controls -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#planetCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon bg-dark rounded-circle p-3"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#planetCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon bg-dark rounded-circle p-3"></span>
+    </button>
+  </div>
+
+    <!-- Footer -->
+  <footer class="site-footer mt-auto">
+    <div class="container-fluid py-5">
+    <div class="row">
+      
+      <div class="col-sm-4">
+        <h5>Explore..</h5>
+        <ul class="underline list-unstyled">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="bigban.html">Bigbang</a></li>
+          <li><a href="#hero">Planets</a></li>
+          <li><a href="constellation.html">Constellations</a></li>
+          <li><a href="comets.html">Comets</a></li>
+          <li><a href="devlopments.html">Developments</a></li>
+          <li><a href="index.html">For Observatories, and Feedback form Visit Home page-</a></li>
+        </ul>
+      </div>
+
+      <!-- About Us -->
+      <div class="col-sm-4">
+        <h5>About Us</h5>
+        <p>We are a team of passionate students who developed this <strong>Astronomy Hub</strong> website as part of our semester project, exploring the wonders of space through technology and design.</p>
+      </div>
+
+      <!-- Team -->
+      <div class="col-sm-4">
+        <h5>Our Team</h5>
+        <p><strong>Noor-us-Saba:</strong> Lead Developer & Project Integrator & Observatories(map API) & Form & Developments & UI Support<br>
+           <strong>Inaya Khurram:</strong> Planets & Constellations<br>
+           <strong>Rija Khurram:</strong> Big Bang/Evolution & Comets<br>
+           <strong>Zarisha Asghar:</strong> Login Page </p>
+      </div>
+
+      <!-- E-Project -->
+      <div class="col-sm-4">
+        <h5>e-Project</h5>
+        <p>This website was created as part of our 1st semester final project to showcase interactive astronomy concepts through web development skills.</p>
+      </div>
+
+      <!-- Experience -->
+      <div class="col-sm-4">
+        <h5>Experience</h5>
+        <p>Building this project was both exciting and challenging. It helped us understand functional web design and teamwork. Special thanks to <strong>Miss Esha</strong> for her support and guidance.</p>
+      </div>
+    </div>
+    </div>
+    <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between">
+        
+      <div class="footer-text mb-2 mb-md-0">© 2025 Astronomy | All Rights ReservedHub<span id="year"></span></div>
+
+      <div>
+        <a id="github-link" class="github-icon" href="https://github.com/NoorsabaK/Astronomy-hub.git" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profile" data-bs-toggle="tooltip" data-bs-placement="top" title="View on GitHub">
+          <!-- GitHub mark (SVG) -->
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.57 7.57 0 0 1 2.01-.27c.68 0 1.36.09 2.01.27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path>
+          </svg>
+        </a>        </a>
+                <a id="github-link" class="github-icon" href="https://www.instagram.com/accounts/login/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profile" data-bs-toggle="tooltip" data-bs-placement="top" title="View on Instagram">
+          <!-- GitHub mark (SVG) -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12.001 9C10.3436 9 9.00098 10.3431 9.00098 12C9.00098 13.6573 10.3441 15 12.001 15C13.6583 15 15.001 13.6569 15.001 12C15.001 10.3427 13.6579 9 12.001 9ZM12.001 7C14.7614 7 17.001 9.2371 17.001 12C17.001 14.7605 14.7639 17 12.001 17C9.24051 17 7.00098 14.7629 7.00098 12C7.00098 9.23953 9.23808 7 12.001 7ZM18.501 6.74915C18.501 7.43926 17.9402 7.99917 17.251 7.99917C16.5609 7.99917 16.001 7.4384 16.001 6.74915C16.001 6.0599 16.5617 5.5 17.251 5.5C17.9393 5.49913 18.501 6.0599 18.501 6.74915ZM12.001 4C9.5265 4 9.12318 4.00655 7.97227 4.0578C7.18815 4.09461 6.66253 4.20007 6.17416 4.38967C5.74016 4.55799 5.42709 4.75898 5.09352 5.09255C4.75867 5.4274 4.55804 5.73963 4.3904 6.17383C4.20036 6.66332 4.09493 7.18811 4.05878 7.97115C4.00703 9.0752 4.00098 9.46105 4.00098 12C4.00098 14.4745 4.00753 14.8778 4.05877 16.0286C4.0956 16.8124 4.2012 17.3388 4.39034 17.826C4.5591 18.2606 4.7605 18.5744 5.09246 18.9064C5.42863 19.2421 5.74179 19.4434 6.17187 19.6094C6.66619 19.8005 7.19148 19.9061 7.97212 19.9422C9.07618 19.9939 9.46203 20 12.001 20C14.4755 20 14.8788 19.9934 16.0296 19.9422C16.8117 19.9055 17.3385 19.7996 17.827 19.6106C18.2604 19.4423 18.5752 19.2402 18.9074 18.9085C19.2436 18.5718 19.4445 18.2594 19.6107 17.8283C19.8013 17.3358 19.9071 16.8098 19.9432 16.0289C19.9949 14.9248 20.001 14.5389 20.001 12C20.001 9.52552 19.9944 9.12221 19.9432 7.97137C19.9064 7.18906 19.8005 6.66149 19.6113 6.17318C19.4434 5.74038 19.2417 5.42635 18.9084 5.09255C18.573 4.75715 18.2616 4.55693 17.8271 4.38942C17.338 4.19954 16.8124 4.09396 16.0298 4.05781C14.9258 4.00605 14.5399 4 12.001 4ZM12.001 2C14.7176 2 15.0568 2.01 16.1235 2.06C17.1876 2.10917 17.9135 2.2775 18.551 2.525C19.2101 2.77917 19.7668 3.1225 20.3226 3.67833C20.8776 4.23417 21.221 4.7925 21.476 5.45C21.7226 6.08667 21.891 6.81333 21.941 7.8775C21.9885 8.94417 22.001 9.28333 22.001 12C22.001 14.7167 21.991 15.0558 21.941 16.1225C21.8918 17.1867 21.7226 17.9125 21.476 18.55C21.2218 19.2092 20.8776 19.7658 20.3226 20.3217C19.7668 20.8767 19.2076 21.22 18.551 21.475C17.9135 21.7217 17.1876 21.89 16.1235 21.94C15.0568 21.9875 14.7176 22 12.001 22C9.28431 22 8.94514 21.99 7.87848 21.94C6.81431 21.8908 6.08931 21.7217 5.45098 21.475C4.79264 21.2208 4.23514 20.8767 3.67931 20.3217C3.12348 19.7658 2.78098 19.2067 2.52598 18.55C2.27848 17.9125 2.11098 17.1867 2.06098 16.1225C2.01348 15.0558 2.00098 14.7167 2.00098 12C2.00098 9.28333 2.01098 8.94417 2.06098 7.8775C2.11014 6.8125 2.27848 6.0875 2.52598 5.45C2.78014 4.79167 3.12348 4.23417 3.67931 3.67833C4.23514 3.1225 4.79348 2.78 5.45098 2.525C6.08848 2.2775 6.81348 2.11 7.87848 2.06C8.94514 2.0125 9.28431 2 12.001 2Z"></path></svg>
+        </a>
+        <a id="github-link" class="github-icon" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profile" data-bs-toggle="tooltip" data-bs-placement="top" title="View on facebook">
+          <!-- GitHub mark (SVG) -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47062 14 5.5 16 5.5H17.5V2.1401C17.1743 2.09685 15.943 2 14.6429 2C11.9284 2 10 3.65686 10 6.69971V9.5H7V13.5H10V22H14V13.5Z"></path></svg>
+        </a>
+        <a id="github-link" class="github-icon" href="https://pk.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profile" data-bs-toggle="tooltip" data-bs-placement="top" title="View on linkedin">
+          <!-- GitHub mark (SVG) -->
+         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18.3362 18.339H15.6707V14.1622C15.6707 13.1662 15.6505 11.8845 14.2817 11.8845C12.892 11.8845 12.6797 12.9683 12.6797 14.0887V18.339H10.0142V9.75H12.5747V10.9207H12.6092C12.967 10.2457 13.837 9.53325 15.1367 9.53325C17.8375 9.53325 18.337 11.3108 18.337 13.6245V18.339H18.3362ZM7.00373 8.57475C6.14573 8.57475 5.45648 7.88025 5.45648 7.026C5.45648 6.1725 6.14648 5.47875 7.00373 5.47875C7.85873 5.47875 8.55173 6.1725 8.55173 7.026C8.55173 7.88025 7.85798 8.57475 7.00373 8.57475ZM8.34023 18.339H5.66723V9.75H8.34023V18.339ZM19.6697 3H4.32923C3.59498 3 3.00098 3.5805 3.00098 4.29675V19.7033C3.00098 20.4202 3.59498 21 4.32923 21H19.6675C20.401 21 21.001 20.4202 21.001 19.7033V4.29675C21.001 3.5805 20.401 3 19.6675 3H19.6697Z"></path></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+<!-- Bootstrap Bundle JS (includes Popper) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Your JS file (last, optional) -->
+<script src="project.js"></script>
+</body>
+</html>

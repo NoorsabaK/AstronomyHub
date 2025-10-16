@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Astronomy Hub — Explore the Cosmos</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"> <link rel="apple-touch-icon" sizes="180x180" href="Assets/Favicon/apple-touch-icon.png"> <link rel="icon" type="image/png" sizes="32x32" href="Assets/Favicon/favicon-32x32.png"> <link rel="icon" type="image/png" sizes="16x16" href="Assets/Favicon/favicon-16x16.png"> <link rel="manifest" href="Assets/Favicon/site.webmanifest">
+  <!-- Bootstrap 5.3.3 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<!-- Leaflet CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+
+  <link rel="stylesheet" href="Assets/project.css">
+  <style>
+    .hero {
+      background: url('assets/main/mainhero.jpg') no-repeat center/cover;}
+
+      
+        .section {
+      padding: 80px 0;
+    }
+
+    .section img {
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+      transition: transform 0.4s;
+    }
+
+    .section img:hover {
+      transform: scale(1.05);
+    }
+.section {
+  position: relative;
+  overflow: visible; /* prevent map clipping */
+}
+
+   /* Map section */
+    .map-container {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-top: 30px;
+    }
+
+    #map {
+      height: 400px;
+      width: 90%;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      z-index: 1;
+    }
+
+/* Extra safety for Bootstrap container */
+.container {
+  overflow: visible !important;
+}
+/* ===== Responsive Media Queries ===== */
+
+/* Extra small devices (phones, less than 576px) */
+@media (max-width: 575.98px) {
+  .hero h1 {
+    font-size: 1.5rem;
+    text-align: center;
+    padding: 0 10px;
+  }
+  .hero p {
+    font-size: 1rem;
+    text-align: center;
+    padding: 0 10px;
+  }
+  .hero a.btn {
+    font-size: 0.9rem;
+    padding: 8px 12px;
+  }
+
+  .section h2 {
+    font-size: 1.3rem;
+  }
+
+  .section p {
+    font-size: 0.9rem;
+  }
+
+  #map {
+    width: 100%;
+    height: 300px;
+  }
+
+  .navbar .navbar-brand img {
+    width: 35px;
+  }
+}
+
+/* Small devices (landscape phones, 576px and up) */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+  .hero p {
+    font-size: 1rem;
+  }
+  #map {
+    height: 350px;
+  }
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .hero h1 {
+    font-size: 2rem;
+  }
+  .hero p {
+    font-size: 1.1rem;
+  }
+  #map {
+    height: 400px;
+  }
+}
+
+/* Large devices (desktops, 992px and up) */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+  .hero p {
+    font-size: 1.2rem;
+  }
+}
+
+/* Extra large devices (large desktops, 1200px and up) */
+@media (min-width: 1200px) {
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+  .hero p {
+    font-size: 1.3rem;
+  }
+}
+  </style>
+</head>
+<body>
+ <!-- Navbar (already in your code) -->
+<nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+  <div class="container-fluid">
+    <!--left logo-->
+    <a class="navbar-brand fw-bold" href="#hero"><img src="Assets/Favicon/apple-touch-icon.png" class="logo-main img-fluid"></a>
+    <!--toggle btn-->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!--center +right links-->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a  href="#hero" class="nav-link active">Home</a></li>
+        <li class="nav-item"><a href="#planets" class="nav-link">Planets</a></li>
+        <li class="nav-item"><a href="#bigbang" class="nav-link">Evolution-BigBang </a></li>
+        <li class="nav-item"><a href="#constellations" class="nav-link">Constellations</a></li>
+        <li class="nav-item"><a href="#comets" class="nav-link">Comets</a></li>
+        <li class="nav-item"><a href="#developments" class="nav-link">Developments</a></li>
+        <li class="nav-item"><a href="#observatories" class="nav-link">Observatories</a></li>
+        <li class="nav-item"><a href="#feedback" class="nav-link">Feedback</a></li>
+
+        <!-- Login & Signup Buttons --> 
+        <li class="nav-item ms-lg-3">
+          <a href="login.html" class="btn btn-outline-dark login-btn btn-outline-light btn-light"><i class="bi bi-person-circle"></i></a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+
+
+
+<!-- Hero Section -->
+  <section class="hero" id="hero">
+    <h1>Discover the Wonders of the Universe</h1>
+    <p class="mt-3 fs-5">Explore planets, stars, and galaxies beyond imagination</p>
+    <a href="#planets" class="btn btn-outline-dark btn-secondary btn-lg">Explore Wonders With AstronomyHub</a>
+  </section>
+
+  <!-- Planets -->
+  <section id="planets" class="section container">
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <h2>Our Solar System</h2>
+        <p>Each planet has its own story — from Mercury’s blazing days to Neptune’s icy winds. Click to explore more about their discovery, size, atmosphere, and distance from Earth.</p>
+        <a href="planets.html" class="btn btn-secondary mb-2">Explore More</a>
+      </div>
+      <div class="col-md-6 text-center">
+        <img src="Assets/main/planets.jpg" class="img-fluid" alt="planets">
+      </div>
+    </div>
+  </section>
+
+  <!-- Big Bang -->
+  <section id="bigbang" class="section container">
+    <div class="container">
+      <div class="row align-items-center flex-row-reverse">
+        <div class="col-md-6">
+          <h2>The BigBang / Evolution Of Earth</h2>
+          <p>The Big Bang marks the beginning of time and space. From a singularity, our universe expanded and continues to evolve billions of years later.</p>
+          <a href="bigban.html" class="btn btn-secondary mb-2">Explore More</a>
+        </div>
+        <div class="col-md-6 text-center">
+          <img src="Assets/main/galaxy-9606875_1280.jpg" class="img-fluid" alt="Big Bang">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Constellation-->
+  <section id="constellations" class="section container">
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <h2>Constellations</h2>
+        <p>Constellations are patterns formed by stars in the sky. They helped early astronomers navigate and tell stories of gods and heroes.</p>
+        <a href="constellation.html" class="btn btn-secondary mb-2">Explore More</a>
+      </div>
+      <div class="col-md-6 text-center">
+        <img src="Assets/main/constelation.jpg" class="img-fluid" alt="Constellation">
+      </div>
+    </div>
+  </section>
+
+  <!-- coMets -->
+  <section id="comets" class="section container">
+    <div class="container">
+      <div class="row align-items-center flex-row-reverse">
+        <div class="col-md-6">
+          <h2>Comets — Wanderers of the Sky</h2>
+          <p>Comets are icy remnants of the solar system’s birth, leaving glowing trails across our skies as they orbit the Sun.</p>
+          <a href="comets.html" class="btn btn-secondary mb-2">Explore More</a>
+        </div>
+        <div class="col-md-6 text-center">
+          <img src="Assets/main/comets hero.jpg" class="img-fluid" alt="Comets">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- dev -->
+  <section id="developments" class="section container">
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <h2>Developments</h2>
+        <p>Following NASA's latest missions and groundbreaking advancements in space exploration.</p>
+        <a href="devlopments.html" class="btn btn-secondary mb-2">Explore More</a>
+      </div>
+      <div class="col-md-6 text-center">
+        <img src="Assets/main/develpment.webp" class="img-fluid" alt="devlopm">
+      </div>
+    </div>
+  </section>
+
+  <!-- Observatories with Map -->
+  <section id="observatories" class="section container">
+    <div class="container text-center">
+      <h2>Top Observatories Around the World</h2>
+      <p>Using modern telescopes, observatories let us peer deeper into space. Below is a sample map showing global observatory locations.</p>
+      <div class="map-container">
+       <div id="map" style="height: 400px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.5);"></div>
+      </div>
+      </div>
+  </section>
+
+  <!-- Feedback Form -->
+ <section id="feedb" class="section container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+      
+      <div class="card shadow-lg p-4">
+        <h2 class="text-center mb-4 card-title">Share Your Thoughts</h2>
+        
+        <form id="feedback">
+          <div class="mb-3">
+            <label for="username" class="form-label">Your Name</label>
+            <input type="text" id="username" name="username" class="form-control" required>
+          </div>
+          
+          <div class="mb-3">
+            <label for="email" class="form-label">Email Address</label>
+            <input type="email" id="email" name="email" class="form-control" required>
+            <div id="emailHelp" class="form-text">We'll use this only if we need to follow up.</div>
+          </div>
+          
+          <div class="mb-3">
+            <label for="message" class="form-label">Feedback or New Information</label>
+            <textarea id="message" name="message" class="form-control" rows="5" 
+                      placeholder="Tell us what you think or share new details..."></textarea>
+          </div>
+          
+          <div class="mb-4">
+            <label for="file" class="form-label">Upload Supporting Files (Optional)</label>
+            <input type="file" id="file" name="file" class="form-control">
+          </div>
+          
+          <button type="submit" class="btn btn-secondary btn-lg w-100">Submit Feedback</button>
+        </form>
+        
+        <div id="error-msg" class="alert mt-3" role="alert" style="display: none;"></div>
+        
+      </div> </div>
+  </div>
+</section>
+
+  <!-- Footer -->
+  <footer class="site-footer mt-auto">
+    <div class="container-fluid py-5">
+    <div class="row">
+      
+      <div class="col-sm-4">
+        <h5>Explore..</h5>
+        <ul class="list-unstyled">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="#bigbang">Bigbang</a></li>
+          <li><a href="#planets">Planets</a></li>
+          <li><a href="#constelations">Constellations</a></li>
+          <li><a href="#comets">Comets</a></li>
+          <li><a href="#developments">Developments</a></li>
+          <li><a href="#observatories">For Observatories, and Feedback form Visit Home page-</a></li>
+        </ul>
+      </div>
+
+      <!-- About Us -->
+      <div class="col-sm-4">
+        <h5>About Us</h5>
+        <p>We are a team of passionate students who developed this <strong>Astronomy Hub</strong> website as part of our semester project, exploring the wonders of space through technology and design.</p>
+      </div>
+
+      <!-- Team -->
+      <div class="col-sm-4">
+        <h5>Our Team</h5>
+        <p><strong>Noor-us-Saba:</strong> Lead Developer & Project Integrator & Observatories(map API) & Form & Developments & UI Support<br>
+           <strong>Inaya Khurram:</strong> Planets & Constellations<br>
+           <strong>Rija Khurram:</strong> Big Bang/Evolution & Comets<br>
+           <strong>Zarisha Asghar:</strong> Login Page </p>
+      </div>
+
+      <!-- E-Project -->
+      <div class="col-sm-4">
+        <h5>e-Project</h5>
+        <p>This website was created as part of our 1st semester final project to showcase interactive astronomy concepts through web development skills.</p>
+      </div>
+
+      <!-- Experience -->
+      <div class="col-sm-4">
+        <h5>Experience</h5>
+        <p>Building this project was both exciting and challenging. It helped us understand functional web design and teamwork. Special thanks to <strong>Miss Esha</strong> for her support and guidance.</p>
+      </div>
+    </div>
+    </div>
+    <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between">
+        
+      <div class="footer-text mb-2 mb-md-0">© 2025 Astronomy | All Rights ReservedHub<span id="year"></span></div>
+
+      <div>
+        <a id="github-link" class="github-icon" href="https://github.com/NoorsabaK/Astronomy-hub.git" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profile" data-bs-toggle="tooltip" data-bs-placement="top" title="View on GitHub">
+          <!-- GitHub mark (SVG) -->
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.57 7.57 0 0 1 2.01-.27c.68 0 1.36.09 2.01.27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path>
+          </svg>
+        </a>        </a>
+                <a id="github-link" class="github-icon" href="https://www.instagram.com/accounts/login/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profile" data-bs-toggle="tooltip" data-bs-placement="top" title="View on Instagram">
+          <!-- GitHub mark (SVG) -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12.001 9C10.3436 9 9.00098 10.3431 9.00098 12C9.00098 13.6573 10.3441 15 12.001 15C13.6583 15 15.001 13.6569 15.001 12C15.001 10.3427 13.6579 9 12.001 9ZM12.001 7C14.7614 7 17.001 9.2371 17.001 12C17.001 14.7605 14.7639 17 12.001 17C9.24051 17 7.00098 14.7629 7.00098 12C7.00098 9.23953 9.23808 7 12.001 7ZM18.501 6.74915C18.501 7.43926 17.9402 7.99917 17.251 7.99917C16.5609 7.99917 16.001 7.4384 16.001 6.74915C16.001 6.0599 16.5617 5.5 17.251 5.5C17.9393 5.49913 18.501 6.0599 18.501 6.74915ZM12.001 4C9.5265 4 9.12318 4.00655 7.97227 4.0578C7.18815 4.09461 6.66253 4.20007 6.17416 4.38967C5.74016 4.55799 5.42709 4.75898 5.09352 5.09255C4.75867 5.4274 4.55804 5.73963 4.3904 6.17383C4.20036 6.66332 4.09493 7.18811 4.05878 7.97115C4.00703 9.0752 4.00098 9.46105 4.00098 12C4.00098 14.4745 4.00753 14.8778 4.05877 16.0286C4.0956 16.8124 4.2012 17.3388 4.39034 17.826C4.5591 18.2606 4.7605 18.5744 5.09246 18.9064C5.42863 19.2421 5.74179 19.4434 6.17187 19.6094C6.66619 19.8005 7.19148 19.9061 7.97212 19.9422C9.07618 19.9939 9.46203 20 12.001 20C14.4755 20 14.8788 19.9934 16.0296 19.9422C16.8117 19.9055 17.3385 19.7996 17.827 19.6106C18.2604 19.4423 18.5752 19.2402 18.9074 18.9085C19.2436 18.5718 19.4445 18.2594 19.6107 17.8283C19.8013 17.3358 19.9071 16.8098 19.9432 16.0289C19.9949 14.9248 20.001 14.5389 20.001 12C20.001 9.52552 19.9944 9.12221 19.9432 7.97137C19.9064 7.18906 19.8005 6.66149 19.6113 6.17318C19.4434 5.74038 19.2417 5.42635 18.9084 5.09255C18.573 4.75715 18.2616 4.55693 17.8271 4.38942C17.338 4.19954 16.8124 4.09396 16.0298 4.05781C14.9258 4.00605 14.5399 4 12.001 4ZM12.001 2C14.7176 2 15.0568 2.01 16.1235 2.06C17.1876 2.10917 17.9135 2.2775 18.551 2.525C19.2101 2.77917 19.7668 3.1225 20.3226 3.67833C20.8776 4.23417 21.221 4.7925 21.476 5.45C21.7226 6.08667 21.891 6.81333 21.941 7.8775C21.9885 8.94417 22.001 9.28333 22.001 12C22.001 14.7167 21.991 15.0558 21.941 16.1225C21.8918 17.1867 21.7226 17.9125 21.476 18.55C21.2218 19.2092 20.8776 19.7658 20.3226 20.3217C19.7668 20.8767 19.2076 21.22 18.551 21.475C17.9135 21.7217 17.1876 21.89 16.1235 21.94C15.0568 21.9875 14.7176 22 12.001 22C9.28431 22 8.94514 21.99 7.87848 21.94C6.81431 21.8908 6.08931 21.7217 5.45098 21.475C4.79264 21.2208 4.23514 20.8767 3.67931 20.3217C3.12348 19.7658 2.78098 19.2067 2.52598 18.55C2.27848 17.9125 2.11098 17.1867 2.06098 16.1225C2.01348 15.0558 2.00098 14.7167 2.00098 12C2.00098 9.28333 2.01098 8.94417 2.06098 7.8775C2.11014 6.8125 2.27848 6.0875 2.52598 5.45C2.78014 4.79167 3.12348 4.23417 3.67931 3.67833C4.23514 3.1225 4.79348 2.78 5.45098 2.525C6.08848 2.2775 6.81348 2.11 7.87848 2.06C8.94514 2.0125 9.28431 2 12.001 2Z"></path></svg>
+        </a>
+        <a id="github-link" class="github-icon" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profile" data-bs-toggle="tooltip" data-bs-placement="top" title="View on facebook">
+          <!-- GitHub mark (SVG) -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47062 14 5.5 16 5.5H17.5V2.1401C17.1743 2.09685 15.943 2 14.6429 2C11.9284 2 10 3.65686 10 6.69971V9.5H7V13.5H10V22H14V13.5Z"></path></svg>
+        </a>
+        <a id="github-link" class="github-icon" href="https://pk.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profile" data-bs-toggle="tooltip" data-bs-placement="top" title="View on linkedin">
+          <!-- GitHub mark (SVG) -->
+         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18.3362 18.339H15.6707V14.1622C15.6707 13.1662 15.6505 11.8845 14.2817 11.8845C12.892 11.8845 12.6797 12.9683 12.6797 14.0887V18.339H10.0142V9.75H12.5747V10.9207H12.6092C12.967 10.2457 13.837 9.53325 15.1367 9.53325C17.8375 9.53325 18.337 11.3108 18.337 13.6245V18.339H18.3362ZM7.00373 8.57475C6.14573 8.57475 5.45648 7.88025 5.45648 7.026C5.45648 6.1725 6.14648 5.47875 7.00373 5.47875C7.85873 5.47875 8.55173 6.1725 8.55173 7.026C8.55173 7.88025 7.85798 8.57475 7.00373 8.57475ZM8.34023 18.339H5.66723V9.75H8.34023V18.339ZM19.6697 3H4.32923C3.59498 3 3.00098 3.5805 3.00098 4.29675V19.7033C3.00098 20.4202 3.59498 21 4.32923 21H19.6675C20.401 21 21.001 20.4202 21.001 19.7033V4.29675C21.001 3.5805 20.401 3 19.6675 3H19.6697Z"></path></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+<!-- Bootstrap 5.3.3 JS Bundle (includes Popper) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+
+  <script>
+    ///map//
+     var map = L.map('map').setView([20, 0], 2); // [lat, lng], zoom
+// Add OpenStreetMap tiles
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap contributors'
+  }).addTo(map);
+// Example observatories
+  var hubs = [
+    {
+      name: "Hubble Space Telescope (Control Center)",
+      coords: [38.9215, -77.0669],
+      info: "NASA’s Goddard Space Flight Center"
+    },
+    {
+      name: "ALMA Observatory (Chile)",
+      coords: [-23.029, -67.755],
+      info: "World’s most powerful radio telescope"
+    },
+    {
+      name: "Mauna Kea Observatories (Hawaii)",
+      coords: [19.8206, -155.4681],
+      info: "Optical & infrared astronomy hub"
+    }
+  ];
+// Add markers
+  hubs.forEach(obs => {
+    L.marker(obs.coords).addTo(map)
+      .bindPopup(`<b>${obs.name}</b><br>${obs.info}`);
+  });
+
+  //form//
+  console.log("Form submitted with:", username, email);
+
+ document.getElementById('feedback').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const username = document.getElementById('username').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const message = document.getElementById('message').value.trim();
+  const errorMsg = document.getElementById('error-msg');
+
+  const usernamePattern = /^[a-zA-Z0-9]{3,10}$/;
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  if (!usernamePattern.test(username)) {
+    errorMsg.textContent = "Username must be 3–10 letters/numbers only.";
+    return;
+  }
+
+if (!emailPattern.test(email)) {
+  errorMsg.textContent = "Enter a valid email address.";
+  return;
+}
+
+
+  errorMsg.textContent = "";
+  alert("Form submitted successfully!");
+  document.getElementById('feedback').reset();
+});
+//form end
+
+
+  </script>
+  <script src="project.js"></script>
+</body>
+</html> 
